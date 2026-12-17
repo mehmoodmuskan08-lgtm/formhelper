@@ -1,3 +1,182 @@
+  
+/* Form Helpers — responsive neon / gradient theme */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #080d1b;
+  --panel: rgba(17, 25, 48, 0.82);
+  --panel-border: rgba(124, 92, 255, 0.25);
+  --text: #eef2ff;
+  --muted: #9aa8c7;
+  --cyan: #38e8ff;
+  --violet: #9b72ff;
+  --pink: #ff62c7;
+  --green: #45f0b2;
+}
+
+html, body, [class*="css"] {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.stApp {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(64, 91, 255, .22), transparent 34%),
+    radial-gradient(ellipse at 92% 10%, rgba(204, 61, 194, .16), transparent 30%),
+    linear-gradient(135deg, #080d1b 0%, #0b1024 52%, #10102b 100%);
+  color: var(--text);
+}
+
+[data-testid="stHeader"] {
+  background: rgba(8, 13, 27, .72);
+}
+
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, rgba(16, 23, 47, .98), rgba(11, 16, 34, .98));
+  border-right: 1px solid rgba(56, 232, 255, .15);
+}
+
+[data-testid="stSidebar"] * {
+  color: var(--text);
+}
+
+.block-container {
+  max-width: 1180px;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 1.7rem;
+  border-radius: 26px;
+  border: 1px solid rgba(116, 111, 255, .42);
+  background:
+    linear-gradient(115deg, rgba(24, 37, 77, .96), rgba(37, 22, 73, .92) 58%, rgba(20, 39, 76, .95));
+  box-shadow: 0 0 35px rgba(91, 86, 255, .16), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -70px;
+  top: -115px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56,232,255,.24), transparent 68%);
+  pointer-events: none;
+}
+
+.hero-kicker {
+  color: var(--cyan);
+  letter-spacing: .16em;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.3rem, 7vw, 4.3rem);
+  line-height: 1.05;
+  margin: .55rem 0;
+  color: #fff;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, var(--cyan), #a98bff 55%, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #c3cde7;
+  font-size: clamp(.95rem, 2vw, 1.12rem);
+  margin: .6rem 0 0;
+}
+
+.section-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: .4rem 0 .7rem;
+  background: linear-gradient(90deg, #fff, #a7dfff 65%, #c6a6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-testid="stTabs"] button {
+  color: #c6d2ee;
+  font-weight: 600;
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+  color: var(--cyan);
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  height: 3px;
+}
+
+[data-testid="stFileUploader"] section {
+  background: rgba(20, 30, 57, .72);
+  border: 1px dashed rgba(56, 232, 255, .42);
+  border-radius: 16px;
+}
+
+[data-testid="stFileUploader"] section:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(56,232,255,.12);
+}
+
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+  background: rgba(9, 16, 35, .88);
+  color: var(--text);
+  border: 1px solid rgba(144, 160, 207, .28);
+  border-radius: 11px;
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stTextArea"] textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px var(--cyan), 0 0 14px rgba(56,232,255,.13);
+}
+
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] button {
+  border: 1px solid rgba(56, 232, 255, .45);
+  border-radius: 12px;
+  color: #071321;
+  font-weight: 700;
+  background: linear-gradient(100deg, #38e8ff, #8e83ff 58%, #d77bff);
+  box-shadow: 0 5px 22px rgba(93, 115, 255, .18);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.stButton > button:hover, .stDownloadButton > button:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 27px rgba(56,232,255,.2);
+  color: #071321;
+  border-color: var(--cyan);
+}
+
+[data-testid="stAlert"] {
+  border-radius: 13px;
+  border: 1px solid rgba(124, 148, 205, .22);
+  background: rgba(20, 30, 57, .72);
+}
+
+.answer-card {
+  background: linear-gradient(135deg, rgba(19, 42, 67, .9), rgba(35, 26, 67, .88));
+  border: 1px solid rgba(56,232,255,.25);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
   box-shadow: 0 0 22px rgba(56,232,255,.08);
 }
 
