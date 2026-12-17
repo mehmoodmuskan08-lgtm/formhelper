@@ -1,0 +1,35 @@
+  box-shadow: 0 0 22px rgba(56,232,255,.08);
+}
+
+[data-testid="stExpander"] {
+  border: 1px solid rgba(124, 92, 255, .25);
+  border-radius: 12px;
+  background: rgba(15, 22, 44, .55);
+}
+
+.footer {
+  text-align: center;
+  color: #8290b2;
+  font-size: .78rem;
+  padding: 2rem .5rem .5rem;
+  letter-spacing: .04em;
+}
+
+/* Keep layouts comfortable on phones and small tablets. */
+@media (max-width: 700px) {
+  .block-container {
+    padding: 1rem .85rem 2rem;
+  }
+  .hero {
+    border-radius: 18px;
+    padding: 1.45rem 1.2rem;
+  }
+  .hero h1 {
+    font-size: 2.45rem;
+  }
+  [data-testid="stTabs"] button {
+    font-size: .82rem;
+    padding-left: .45rem;
+    padding-right: .45rem;
+  }
+}
